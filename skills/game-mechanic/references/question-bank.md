@@ -23,6 +23,10 @@ Recommended option first. Each option says what happens in the game.
 - **Does this replace or sit beside something that exists?** (an existing shop, NPC or stall)
   Options: keep both (one for luck, one for "no luck") / replace / the old NPC sells the new thing.
 - **How often can you do it?** Unlimited / daily limit / only in a phase (night, lobby).
+- **What brings them back tomorrow?** A daily reward / something that finished growing overnight /
+  a streak / nothing. (Play days on Day 2–7 and 8–28 are a top homepage signal.)
+- **Is it better with a friend?** A shared bonus / a co-op version / a gift / no. (Days played with
+  friends, via join, invite or private server, are a ranked signal.)
 
 ## 2. Rules & randomness
 - **Blind pull or a choice?** (1 random result / pick 1 of 3 / see the results and keep all)
@@ -63,6 +67,9 @@ Recommended option first. Each option says what happens in the game.
 - **Where does the first currency come from?** A bonus equal to the exact price, and when it lands.
 - **Does the tutorial also teach the follow-up action** (equip, seat, place)?
 - **Edge**: a returning player who already did it, or who skips.
+- **How fast does a new player reach the fun?** In the first 10 s, straight into it (Recommended
+  for the core mechanic) / after a short guided step / after the tutorial. Leaving in under a
+  minute (and under 3) counts against the game on Home, so no long tutorial before the promise.
 
 ## 7. Monetization (Robux)
 - **Paid random?** If they want Robux → random result, raise it plainly (policy + audience) and

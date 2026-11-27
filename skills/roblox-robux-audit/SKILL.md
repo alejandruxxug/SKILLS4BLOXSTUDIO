@@ -94,6 +94,11 @@ Use `references/report-template.md`. In short:
   free / policy), and the suggested fix (checked in step 3).
 - A **table of every item**: kind, price, what it gives, ✅ / ⚠️ / ❌ with the finding numbers.
 - A short **fix order** (quick wins first).
+- Optional, one short **Homepage note** (not a finding, never changes the verdict): Roblox ranks
+  *spend days* per player above Robux spent per player, and neither is in its top signal group
+  (`~/.claude/skills/roblox-thumbnail-iterator/references/roblox-discovery.md`). If the store is
+  all one-off big buys, mention that small repeatable items help more, and that retention comes
+  before monetization.
 
 Write it for the developer, who may be a teenager: plain words, short sentences, no jargon
 without a one-line explanation. Save it where the project keeps its notes if there's an obvious

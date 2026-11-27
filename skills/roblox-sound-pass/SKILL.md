@@ -96,6 +96,33 @@ can be taken down at any time, so prefer licensed takes and flag every community
 `references/studio-audio.md` has the API details and the gotchas (what works in which datamodel,
 what the search returns, rate limits).
 
+4. **Cohesion audit (loudness + EQ)**, so every sound belongs to the same game (added 2026-11-23, the developer: "analyze
+   all the sounds for loudness and eq to make sure all the sounds in the game BELONG to the same game"). Do it for
+   every id in the bank, the existing ones and the new candidates, in the **Client** datamodel during Play, with the
+   same silent AudioAnalyzer route as the key detection (not wired to any output):
+   - **Loudness**: sample `RmsLevel` and `PeakLevel` at 1× speed over the whole take (skip leading silence) and
+     store each take's RMS in dB, its peak and its crest (peak − RMS). Short SFX use the loudest 300 ms window,
+     music uses the whole take.
+   - **Tone**: from `GetSpectrum()`, average the energy into 4 bands (low < 250 Hz, low-mid 250 Hz–2 kHz, high-mid
+     2–6 kHz, air > 6 kHz) plus the spectral centroid. Use the bin centres the key script documents.
+   - **Spectrogram**: keep the `GetSpectrum()` frames over time (every ~20 ms) and render each take as a small
+     spectrogram PNG (time across, log frequency up), with the takes of a pool side by side. It shows what the
+     averages hide: the attack shape (snappy vs soft), the tail and reverb length (the same "room"?), noisy vs
+     tonal content, and **masking**: overlay the sounds that play together (a hit over the frenzy music, the
+     level-up chime over the dim) to see whether they fight in the same band. It doesn't replace loudness:
+     perceived level still comes from the RMS numbers.
+   - **Targets per group**: pick a loudness target for each group (music, SFX, UI, voices, stingers) relative to
+     one reference sound the developer likes, and a tonal profile (the median band balance of the kept takes).
+     Flag the outliers: louder or quieter than ±3 dB of the target, a centroid far from the group's, a crest that
+     is too high (spiky) or too low (squashed).
+   - **Fixes, cheapest first**: a per-take `volume` trim in the bank (loudness match), a per-pool or per-group
+     `EqualizerSoundEffect` (tilt toward the profile: e.g. cut the air on a too-bright take), a group `Compressor`
+     for crest. If a take needs more than about 6 dB of trim or a big EQ swing, swap it for another candidate.
+   - Write the table (id → RMS, peak, crest, bands, centroid, verdict, the fix) to the project's docs. The volumes
+     and EQ go into `SoundBank.luau` as data, never hard-coded at call sites.
+   - Say plainly what numbers can't tell: whether it *sounds* like the same game. The developer confirms by ear in
+     the audition panel (play takes side by side and in moments).
+
 ## 4. Build the engine
 
 Start from the templates in `assets/templates/` and adapt them to the game. Rename the pools to

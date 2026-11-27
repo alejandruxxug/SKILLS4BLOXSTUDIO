@@ -65,6 +65,15 @@ go (one or two lines per beat), because they like following the run as it unfold
   to keep playing.
 - Keep going when stuck: try other directions, wait a phase, look around. Being stuck IS a
   finding. Only after you've recorded it may you use introspection (below) to get unstuck.
+- **Time the first minutes against Roblox's homepage signals**
+  (`~/.claude/skills/roblox-thumbnail-iterator/references/roblox-discovery.md`). Log the clock
+  time of: the first thing you can do, the moment the game's promise (title / thumbnail / core
+  fantasy) is delivered, and the first moment you'd have been tempted to leave. Over 60 s with no
+  fun, or a tempting exit before 3 min, is a finding (Roblox ranks first-play bounce among its top
+  signals). Also note whether the thumbnail/title promised something the first minutes don't show.
+- **Note the come-back and friends hooks** you notice: a reason to return tomorrow (daily reward,
+  timer, streak), and anything that is better with a friend (join, invite, private server). Their
+  absence is a "Long-term risk", not a bug.
 
 ### How long to play
 

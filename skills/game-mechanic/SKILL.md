@@ -47,6 +47,16 @@ become the "how it plugs in" lines in your questions and a table in the spec.
 If the developer's idea contradicts a rule they set earlier, or something already built, note
 it now: you'll raise it as a question, not silently pick one side.
 
+**The homepage lens.** Roblox recommends games on Home by per-player averages of 8 signals
+(fact-checked in `~/.claude/skills/roblox-thumbnail-iterator/references/roblox-discovery.md`;
+read it once). Most important: play-through rate (thumbnail + title), first-play bounce (< 60 s and
+61–180 s count against you), play days (Day 1 / 2–7 / 8–28) and playtime (capped at 60 min per
+day, so AFK hours don't help). Then: co-play days with friends, real sessions, spend days, Robux
+per player. Money is not in the top group. For each mechanic, know which signal it moves and say
+it in the spec: a reason to come back tomorrow, more fun with a friend, a purchase people make
+again on another day, fun inside the first minute. Use it to shape options, not to overrule
+the developer.
+
 ## 2. Ask
 
 Use `AskUserQuestion` (4 questions per round, 2–4 options each, recommended option first with
@@ -96,6 +106,15 @@ spelled out, and let them decide:
 - **Pay-to-win** that touches a competitive leaderboard.
 - Mechanics that **overlap** an existing one (two currencies doing the same job, two gacha machines).
 - Scope the developer can't build in the time they have.
+- **A whole game cloned** instead of a proven mechanic + their own idea. Taking a mechanic players
+  already love (merging, digging, pets) is smart; copying the whole game gives players nothing new
+  and near-identical games get reduced discovery.
+- **Fun that starts late**: a long tutorial or a mechanic that only pays off after minutes. The
+  first thing a player does should be what the title and thumbnail promised (within ~10 s);
+  leaving in under a minute is a ranking penalty.
+- **Monetization that treats players as Robux machines.** Spend *days* rank above Robux spent:
+  small repeatable purchases beat one big one, and retention comes first. Make a game you'd want
+  your little brother or sister to play.
 
 Once they've decided, write their decision down faithfully and move on. Don't re-argue it.
 

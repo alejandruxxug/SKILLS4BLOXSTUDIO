@@ -82,6 +82,8 @@ Four project agents live in `.claude/agents/`. **The main session is the orchest
 
 **Never idle on the developer.** Their approvals and clicks (Figma ✅, Studio screenshot ✅, Import 3D, Rojo Connect, playtests) are the slowest part of the pipeline. Collect them in the Build Plan's **⏳ Waiting on you** table and ask for them **in groups** (one review section, one question), not one at a time. While something waits, keep building batches that don't depend on it.
 
+**Flag good moments to compact.** After a good number of changes (several batches or reviews finished), when everything is committed (and pushed if asked), the docs are current and no agent is mid-hand-off, tell the developer in one line that it's a good time to run `/compact`, plus a 3–5 line state summary (what's running, what waits on them, what's next) so the compacted session keeps the threads. Don't flag it mid-batch or while an agent's report is still unhandled. Compaction itself is the harness's: neither the orchestrator nor a subagent can run it.
+
 **Fast lane:** tiny changes (one file, a few lines, no Robux/saves/remotes: a typo, a tuning number, a color) the orchestrator makes itself, runs a quick check, and commits. No brief, no agents. Use batches for anything a tester should play.
 
 **Shared files** (`Shared/Net.luau`, config index modules, `default.project.json`) are edited by the orchestrator only; builders list what they need added in their report. Parallel builders otherwise collide there.

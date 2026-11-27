@@ -72,6 +72,19 @@ says what will actually happen. Three rounds is usually enough:
 
 1. **The game**: name, one-sentence pitch, genre (simulator, tycoon, obby, round-based, story...),
    who plays it (age, phone vs PC). Let them answer in free text; that's often the best answer.
+   Also pin down:
+   - **The core fantasy**: the one thing a kid really wants to do ("ride a rocket"). The title and
+     thumbnail promise it, and the first ~10 seconds must deliver it.
+   - **The proven mechanic it starts from** (merging, digging, pets… from a mobile, online or
+     Roblox game) plus their own twist. Push back on cloning a whole game; inventing everything
+     can work but is much harder.
+
+   Write both into the hub. The homepage rules behind this (8 ranked signals, only Home-acquired
+   players count, custom thumbnail required, the Kids & Select gate: 100 unique plays from highly
+   engaged age-checked players in 60 days, or a 50,000 Robux expedited review) are in
+   `~/.claude/skills/roblox-thumbnail-iterator/references/roblox-discovery.md`: link it from the
+   hub's open questions and put "custom thumbnail + first real players" in the Build Plan's
+   launch milestone.
 2. **v0.1**: the smallest version that answers "is it fun?" (one map, the core loop, one reward),
    and how they'll know (friends ask for one more round? they come back tomorrow?). Plus 3–5
    **non-negotiables** they already feel strongly about (e.g. "Robux never buys power", "every

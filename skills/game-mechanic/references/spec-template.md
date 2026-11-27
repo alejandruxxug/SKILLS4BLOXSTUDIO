@@ -11,7 +11,8 @@ things up.
 
 ## 1. In one breath
 One paragraph: what the player does, why it's fun, what it feeds into.
-**Player fantasy:** one line.
+**Player fantasy:** one line. (Does the game's title/thumbnail promise this? Does a new player reach it in the first ~10 s?)
+**Homepage signals it moves:** which of first-minute bounce / come back tomorrow (play days) / playtime / play with friends / spend days it helps, and how (see `roblox-thumbnail-iterator/references/roblox-discovery.md`).
 
 ## 2. Player flow
 Numbered steps from "player sees it" to "player uses the result", including the first-time path.

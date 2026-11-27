@@ -35,6 +35,19 @@ What makes it work:
 If the project has the agent team (`.claude/agents/art.md`), this skill is the `art` agent's
 playbook (Opus). Run it there, or in the main session if there's no team.
 
+**Which model draws it (when the team has these agents):**
+
+| Work | Agent / model |
+|---|---|
+| All static art: sketches, revisions, kits, models, screens, UI animation layers, reviews, VISUAL fixes, uploads | `art` (Opus) |
+| **Animation + cinematics**: character/creature anims (Roblox Animation/KeyframeSequence, Blender actions), cinematic/camera beats, cutscenes, trailer shots | `animator` (Opus) |
+| **Direction + review**: Fable reviews and reports findings → the orchestrator discusses them with the developer → Fable turns the developer's decisions into the Opus build prompt → Opus builds → Fable checks once → developer. Max one ping-pong | `director` (Fable) |
+
+**Run at most one Fable agent at a time**; queue the rest. Quick fixes skip the director. (the developer, 2026-11-22: "keep fable for reviews … tell fable to lead and review opus or sonnet")
+
+The orchestrator picks the row when it starts the agent. When unsure whether a batch is "big",
+it's big if it takes more than one sitting or the developer will judge the game's look by it.
+
 ## 0. Is it time for art?
 
 Check the **build mode** (CLAUDE.md, the hub, or the spec's override):
@@ -149,6 +162,25 @@ For each asset, smallest version first:
 - **Look at your own work** before showing anyone (Blender viewport shots next to the sketch, a
   Figma screenshot, a Studio capture). Compare against the sketch/reference and fix what's
   obviously off.
+
+### Motion pieces: a 2D animated sketch before any 3D
+
+For anything that moves (an animation, a cinematic, a VFX moment, an animated UI like a dialogue
+box), go **2D sketch → developer's calls → 3D**, not straight to 3D. Developers decide timing and
+feel far faster from a moving sketch than from a still or a description, and it costs minutes
+instead of a render pass.
+1. **Beats first.** Write the moment as a table: time in seconds (on the game's animation tick),
+   what happens, colours, camera, sound layers. Add the open calls, each with your pick and a
+   one-line why.
+2. **A live sketch page** (an interactive artifact, or a single HTML page): the beats playing on a
+   loop on a simple canvas (blocky shapes are fine; the goal is timing, order and readability),
+   toggles for the variants (e.g. paid vs free version, ¼ speed, two lengths), the beat list
+   lighting up as it plays, links to audition the sound picks, and the calls as tap-to-answer
+   cards that save the answers so you can read them back. For a UI piece, rebuild the approved
+   mock's real pieces on a phone-sized frame and play it (typewriter, slide-ins, layout switches).
+3. **Read the answers**, log them in the design log, fold them into the build prompt.
+4. **Then 3D:** previews first (a short film from the game camera), one review check, the
+   developer's ✅, then upload, wire and a Studio test.
 
 ## 6. Approval: Studio screenshots
 
